@@ -31,21 +31,21 @@ This repo is public-source so other preservation projects can study or fork the 
 ## What Works
 
 - Starts the game without installing the legacy Microsoft GFWL runtime.
-- Works after uninstalling the legacy Microsoft GFWL redistributable and rebooting.
 - Presents the game with a local signed-in profile state.
-- Allows the Unreal `OnlineSubsystemLive` startup path to complete.
-- Allows the title-screen `Press Enter` flow to continue into the game menu.
+- Allows MKAK's Unreal `OnlineSubsystemLive` startup path to complete far enough for local play. This does not restore online GFWL services.
+- Unblocks the title-screen `Press Enter` flow. Without a completed GFWL local-profile/guide handoff, MKAK can reach the title screen but ignore Enter because the game is still waiting for the GFWL profile flow to finish.
 
 ## Build Requirements
 
-- Windows
-- CMake
+- Windows 10 or newer
+- CMake 3.20 or newer
 - Visual Studio 2022 Build Tools
-- MSVC x86 compiler tools
+- MSVC v143 C++ toolset with x86 compiler support
+- Windows SDK
 
 The DLL must be built as 32-bit x86 because MKAK is a 32-bit game.
 
-The build script uses CMake and prefers the Visual Studio 2022 Win32 generator.
+The project now builds through CMake. `scripts\build-vs2022.ps1` prefers the Visual Studio 2022 Win32 generator and the CMake project fails early if configured as 64-bit.
 
 ## Build
 

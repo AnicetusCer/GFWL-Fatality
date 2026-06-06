@@ -4,10 +4,11 @@ GFWL Fatality builds as a 32-bit Windows DLL named `xlive.dll`.
 
 ## Requirements
 
-- Windows
-- CMake
+- Windows 10 or newer
+- CMake 3.20 or newer
 - Visual Studio 2022 Build Tools
-- MSVC x86 compiler tools
+- MSVC v143 C++ toolset with x86 compiler support
+- Windows SDK
 
 ## Build Script
 
