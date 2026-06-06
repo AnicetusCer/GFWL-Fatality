@@ -16,7 +16,7 @@ jobs:
 
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Show tool versions
         shell: pwsh
@@ -37,14 +37,14 @@ jobs:
         run: .\scripts\package-release.ps1 -Version "ci-${{ github.run_number }}"
 
       - name: Upload DLL artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: xlive-dll
           path: build/Release/xlive.dll
           if-no-files-found: error
 
       - name: Upload bundle artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: gfwl-fatality-bundle
           path: dist/GFWL-Fatality-ci-${{ github.run_number }}.zip
