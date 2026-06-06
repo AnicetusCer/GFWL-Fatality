@@ -1,0 +1,84 @@
+# Building
+
+GFWL Fatality builds as a 32-bit Windows DLL named `xlive.dll`.
+
+## Requirements
+
+- Windows
+- CMake
+- Visual Studio 2022 Build Tools
+- MSVC x86 compiler tools
+
+## Build Script
+
+From the repository root:
+
+```powershell
+.\scripts\build-vs2022.ps1
+```
+
+The expected output is:
+
+```text
+build\Release\xlive.dll
+```
+
+## Windows Install Script
+
+After building, install into the default Steam MKAK location with:
+
+```powershell
+.\scripts\install-mkak.ps1
+```
+
+Use `-GamePath` for a custom Steam library location:
+
+```powershell
+.\scripts\install-mkak.ps1 -GamePath "D:\SteamLibrary\steamapps\common\Mortal Kombat Arcade Kollection"
+```
+
+The script backs up an existing local `xlive.dll` unless `-NoBackup` is supplied.
+
+For double-click installation on Windows, use:
+
+```text
+scripts\install-windows.cmd
+```
+
+If the game is installed under `Program Files`, right-click the command file and choose **Run as administrator**.
+
+## Release Bundle
+
+Create a ZIP bundle containing the DLL, Windows installer, Steam Deck/Linux installer, license, and notices:
+
+```powershell
+.\scripts\package-release.ps1 -Version "0.1.0"
+```
+
+The bundle is written to:
+
+```text
+dist\GFWL-Fatality-0.1.0.zip
+```
+
+## CMake Presets
+
+You can also build directly with CMake:
+
+```powershell
+cmake --preset vs2022-x86
+cmake --build --preset release
+```
+
+The CMake project fails early if configured as a 64-bit build because MKAK is a 32-bit game and will not load a 64-bit DLL.
+
+## Release Checks
+
+Before publishing a binary release:
+
+- Build from a clean checkout.
+- Run `.\scripts\analyze-msvc.ps1`.
+- Confirm the DLL is 32-bit x86.
+- Confirm `build\Release\xlive.dll` is the only binary being attached.
+- Include the source code for the exact release tag.
+- Test after uninstalling the legacy Microsoft GFWL redistributable.

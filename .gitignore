@@ -1,0 +1,13 @@
+build/
+dist/
+*.obj
+*.lib
+*.exp
+*.dll
+*.pdb
+*.ilk
+*.log
+*.dmp
+*.zip
+*.exe
+!.gitignore

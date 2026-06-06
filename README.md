@@ -1,1 +1,106 @@
-# GFWL-Fatality
+# GFWL Fatality
+
+GFWL Fatality is a small `xlive.dll` compatibility shim for **Mortal Kombat Arcade Kollection** on Windows. It replaces the need to install the deprecated Microsoft Games for Windows - LIVE runtime for the local-profile flow required by this game.
+
+The project is intentionally narrow. It is not a general GFWL replacement and it does not implement online multiplayer, marketplace, achievements sync, or Microsoft account services.
+
+This repo is public-source so other preservation projects can study or fork the approach, but the maintained target is MKAK.
+
+## Current Target
+
+- Game: Mortal Kombat Arcade Kollection
+- Steam default path: `C:\Program Files (x86)\Steam\steamapps\common\Mortal Kombat Arcade Kollection`
+- Game executable: `BINARIES\WIN32\MKHDGame.exe`
+- Shim install location: `BINARIES\WIN32\xlive.dll`
+
+## What Works
+
+- Starts the game without installing the legacy Microsoft GFWL runtime.
+- Works after uninstalling the legacy Microsoft GFWL redistributable and rebooting.
+- Presents the game with a local signed-in profile state.
+- Allows the Unreal `OnlineSubsystemLive` startup path to complete.
+- Allows the title-screen `Press Enter` flow to continue into the game menu.
+
+## Build Requirements
+
+- Windows
+- CMake
+- Visual Studio 2022 Build Tools
+- MSVC x86 compiler tools
+
+The DLL must be built as 32-bit x86 because MKAK is a 32-bit game.
+
+The build script uses CMake and prefers the Visual Studio 2022 Win32 generator.
+
+## Build
+
+From the repository root:
+
+```powershell
+.\scripts\build-vs2022.ps1
+```
+
+The output DLL is written to:
+
+```text
+build\Release\xlive.dll
+```
+
+## Install For Mortal Kombat Arcade Kollection
+
+1. Close the game.
+2. Back up any existing `xlive.dll` in the game folder.
+3. Copy `build\Release\xlive.dll` to:
+
+```text
+C:\Program Files (x86)\Steam\steamapps\common\Mortal Kombat Arcade Kollection\BINARIES\WIN32\xlive.dll
+```
+
+4. Start the game normally from Steam.
+
+If you want to return to the Microsoft GFWL runtime path, remove this local `xlive.dll` from the game folder.
+
+## Logs
+
+The shim writes a diagnostic log next to the game executable:
+
+```text
+BINARIES\WIN32\xlive-local-profile.log
+```
+
+The game's Unreal log is usually at:
+
+```text
+MKHDGame\Logs\Launch.log
+```
+
+Healthy startup should not contain:
+
+```text
+Failed to init online subsytem
+```
+
+It should reach lines similar to:
+
+```text
+OnReadProfileSettingsComplete 0
+PostLogin
+```
+
+## Technical Notes
+
+Mortal Kombat Arcade Kollection imports a broad `xlive.dll` surface by ordinal. The critical startup fix for this title was matching the actual one-argument call shape of `XPresenceInitialize`; an incorrect stdcall signature corrupts the stack and prevents `OnlineSubsystemLive` from initializing.
+
+The shim stubs network, session, storage, profile, notification, and guide calls enough for the game to run with a local profile. It does not connect to GFWL services.
+
+More detail:
+
+- [MKAK compatibility notes](docs/mkak-notes.md)
+- [Forking and adapting notes](docs/forking.md)
+- [Steam Deck and Proton notes](docs/steam-deck-proton.md)
+
+## License And Attribution
+
+This repository is licensed under the GNU Lesser General Public License version 2.1. See [LICENSE](LICENSE).
+
+This project was developed with reference to XLiveLessNess/XLLN's exported `xlive.dll` surface and GFWL behavior. See [NOTICE](NOTICE.md) and [third_party/licenses/XLiveLessNess-LGPL-2.1.md](third_party/licenses/XLiveLessNess-LGPL-2.1.md).
