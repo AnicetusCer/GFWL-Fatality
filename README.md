@@ -15,6 +15,12 @@ Mortal Kombat Arcade Kollection/BINARIES/WIN32/xlive.dll
 
 Steam Deck setup should also be useful on most Linux distributions running the Windows version of MKAK through Proton or Wine. If Wine/Proton does not pick up the local DLL automatically, set a DLL override for `xlive` to `native,builtin`.
 
+## Why This Exists
+
+One evening I had a hankering for some early Mortal Kombat, only to discover that Games for Windows - LIVE had stepped into the arena and was blocking the fight before the first round could begin. Somewhere between the title screen refusing to hear Enter and the ghost of a deprecated overlay demanding tribute, Raiden, defender of Earthrealm, clearly had no choice but to charge me with saving the tournament.
+
+This tiny compatibility shim is the result. I probably would have walked away from the whole mini-quest without AI help, but together we performed the ancient developer ritual: read logs, stare at ordinals, appease the stack, and tell GFWL to finish its business so the fighting can continue.
+
 GFWL Fatality is a small `xlive.dll` compatibility shim for **Mortal Kombat Arcade Kollection** on Windows. It replaces the need to install the deprecated Microsoft Games for Windows - LIVE runtime for the local-profile flow required by this game.
 
 The project is intentionally narrow. It is not a general GFWL replacement and it does not implement online multiplayer, marketplace, achievements sync, or Microsoft account services.
