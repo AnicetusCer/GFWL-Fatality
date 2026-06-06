@@ -17,15 +17,17 @@ Steam Deck setup should also be useful on most Linux distributions running the W
 
 ## Why This Exists
 
-One evening I had a hankering for some early Mortal Kombat, only to discover that Games for Windows - LIVE had stepped into the arena and was blocking the fight before the first round could begin. Somewhere between the title screen refusing to hear Enter and the ghost of a deprecated overlay demanding tribute, Raiden, defender of Earthrealm, clearly had no choice but to charge me with saving the tournament.
+One evening I had a hankering for some early Mortal Kombat, only to discover that "Games for Windows - LIVE (GFWL)" had stepped into the arena and was blocking the fight before the first round could begin. Somewhere between the title screen refusing to hear "Enter" and the ghost of a deprecated overlay demanding tribute, Raiden, defender of Earthrealm, clearly had no choice but to charge me with saving the tournament.
 
-This tiny compatibility shim is the result. I probably would have walked away from the whole mini-quest without AI help, but together we performed the ancient developer ritual: read logs, stare at ordinals, appease the stack, and tell GFWL to finish its business so the fighting can continue.
+This tiny compatibility shim is the result and the Tornament is saved! I probably would have walked away from the whole mini-quest without AI's help, but together we performed the ancient developer ritual: read logs, stare at ordinals, appease the stack, and performed a Fatality on the old GFWL interface so the fighting can continue.
 
-GFWL Fatality is a small `xlive.dll` compatibility shim for **Mortal Kombat Arcade Kollection** on Windows. It replaces the need to install the deprecated Microsoft Games for Windows - LIVE runtime for the local-profile flow required by this game.
+GFWL Fatality is a small `xlive.dll` compatibility shim for **Mortal Kombat Arcade Kollection** on Windows (+Prodton / Wine on linux). It replaces the need to install the deprecated GFWL runtime which was blocking access to the game's interface. 
 
 The project is intentionally narrow. It is not a general GFWL replacement and it does not implement online multiplayer, marketplace, achievements sync, or Microsoft account services.
 
-This repo is public-source so other preservation projects can study or fork the approach, but the maintained target is MKAK.
+This repo is public-source so other preservation projects can study or fork the approach, for games with similar legacy issues, who knows maybe someone out there will get online services working for a real tornament!
+
+FIGHT!
 
 ## Current Target
 
