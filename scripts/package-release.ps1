@@ -26,6 +26,7 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot "install-windows.cmd") -Destinat
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot "install-steamdeck.sh") -Destination (Join-Path $bundle "install-steamdeck.sh") -Force
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot "install-steamdeck.desktop") -Destination (Join-Path $bundle "install-steamdeck.desktop") -Force
 Copy-Item -LiteralPath (Join-Path $root "LICENSE") -Destination (Join-Path $bundle "LICENSE.txt") -Force
+Copy-Item -LiteralPath (Join-Path $root "COPYING.md") -Destination (Join-Path $bundle "COPYING.md") -Force
 Copy-Item -LiteralPath (Join-Path $root "NOTICE.md") -Destination (Join-Path $bundle "NOTICE.md") -Force
 
 @"

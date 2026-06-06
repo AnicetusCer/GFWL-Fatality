@@ -2,9 +2,13 @@
 
 ## GFWL Fatality
 
-Copyright (c) 2026 AnicetusCer.
+Copyright (C) 2026 AnicetusCer.
 
 GFWL Fatality is a local-profile compatibility shim for Mortal Kombat Arcade Kollection.
+
+GFWL Fatality is licensed under the GNU Lesser General Public License version 2.1 only (`LGPL-2.1-only`). The full license text is provided in `LICENSE`.
+
+The example names in the final "How to Apply These Terms to Your New Libraries" section of `LICENSE` are part of the standard LGPL-2.1 license text. They are not GFWL Fatality authors, contributors, or rights holders.
 
 ## XLiveLessNess / XLLN
 
@@ -23,6 +27,16 @@ Upstream project referenced by its README:
 ```text
 https://xlln.glitchyscripts.com/
 https://gitlab.com/GlitchyScripts/xlivelessness
+```
+
+## Archived Xliveless Fork
+
+This project also used the archived `jforkster/xliveless` fork as historical reference for the older `xlive.dll` export surface and why that implementation did not satisfy Mortal Kombat Arcade Kollection's local-profile flow.
+
+Reference:
+
+```text
+https://github.com/jforkster/xliveless
 ```
 
 ## Microsoft And Game Names

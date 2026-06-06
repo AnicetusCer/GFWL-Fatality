@@ -8,7 +8,7 @@ Keep these principles if you fork this project:
 
 - Keep the shim local-only unless you intentionally implement and test more.
 - Do not ship Microsoft GFWL binaries, game files, Steam files, crash dumps, or user logs.
-- Keep the LGPL-2.1 license and the XLiveLessNess/XLLN attribution.
+- Keep the LGPL-2.1-only license and the XLiveLessNess/XLLN and archived xliveless attribution chain.
 - Document the exact game executable, install path, and tested game version.
 - Prefer narrow game-specific fixes over broad behavior guesses.
 

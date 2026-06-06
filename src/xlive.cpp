@@ -1,9 +1,11 @@
 // GFWL Fatality - local-profile xlive.dll shim for Mortal Kombat Arcade Kollection.
-// Copyright (c) 2026 AnicetusCer.
-// Licensed under the GNU Lesser General Public License v2.1. See LICENSE.
+// Copyright (C) 2026 AnicetusCer.
+// SPDX-License-Identifier: LGPL-2.1-only
+// Licensed under the GNU Lesser General Public License v2.1 only. See LICENSE.
 //
 // This implementation was developed with reference to the XLiveLessNess/XLLN
-// export surface and GFWL behavior. See NOTICE.md for attribution.
+// and archived xliveless export surfaces and GFWL behavior. See NOTICE.md for
+// attribution.
 
 #include <winsock2.h>
 #include <windows.h>

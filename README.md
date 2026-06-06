@@ -101,6 +101,6 @@ More detail:
 
 ## License And Attribution
 
-This repository is licensed under the GNU Lesser General Public License version 2.1. See [LICENSE](LICENSE).
+This repository is licensed under the GNU Lesser General Public License version 2.1 only (`LGPL-2.1-only`). See [LICENSE](LICENSE) and [COPYING](COPYING.md).
 
-This project was developed with reference to XLiveLessNess/XLLN's exported `xlive.dll` surface and GFWL behavior. See [NOTICE](NOTICE.md) and [third_party/licenses/XLiveLessNess-LGPL-2.1.md](third_party/licenses/XLiveLessNess-LGPL-2.1.md).
+This project was developed with reference to XLiveLessNess/XLLN's exported `xlive.dll` surface, GFWL behavior, and the archived `jforkster/xliveless` fork. See [NOTICE](NOTICE.md) and [third_party/licenses/XLiveLessNess-LGPL-2.1.md](third_party/licenses/XLiveLessNess-LGPL-2.1.md).
