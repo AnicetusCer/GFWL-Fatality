@@ -1,0 +1,51 @@
+name: Windows Build
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and analyze xlive.dll
+    runs-on: windows-2022
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Show tool versions
+        shell: pwsh
+        run: |
+          cmake --version
+          & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -version "[17.0,18.0)" -property installationPath
+
+      - name: Run MSVC static analysis
+        shell: pwsh
+        run: .\scripts\analyze-msvc.ps1
+
+      - name: Build release DLL
+        shell: pwsh
+        run: .\scripts\build-vs2022.ps1
+
+      - name: Package release bundle
+        shell: pwsh
+        run: .\scripts\package-release.ps1 -Version "ci-${{ github.run_number }}"
+
+      - name: Upload DLL artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xlive-dll
+          path: build/Release/xlive.dll
+          if-no-files-found: error
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gfwl-fatality-bundle
+          path: dist/GFWL-Fatality-ci-${{ github.run_number }}.zip
+          if-no-files-found: error

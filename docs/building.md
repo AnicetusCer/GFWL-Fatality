@@ -6,7 +6,7 @@ GFWL Fatality builds as a 32-bit Windows DLL named `xlive.dll`.
 
 - Windows 10 or newer
 - CMake 3.20 or newer
-- Visual Studio 2022 Build Tools
+- Visual Studio 2022 or Visual Studio 2022 Build Tools
 - MSVC v143 C++ toolset with x86 compiler support
 - Windows SDK
 
@@ -72,6 +72,15 @@ cmake --build --preset release
 ```
 
 The CMake project fails early if configured as a 64-bit build because MKAK is a 32-bit game and will not load a 64-bit DLL.
+
+## Continuous Integration
+
+The GitHub Actions workflow at `.github/workflows/windows-build.yml` runs on `windows-2022` and performs the same release checks:
+
+- MSVC static analysis
+- CMake Release build
+- release bundle packaging
+- DLL and ZIP artifact upload
 
 ## Release Checks
 
