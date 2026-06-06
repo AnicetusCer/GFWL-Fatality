@@ -4,6 +4,8 @@ Steam Deck/Proton support is plausible but currently unverified for GFWL Fatalit
 
 MKAK is a 32-bit Windows game and GFWL Fatality is a 32-bit Windows `xlive.dll`. In principle, Proton/Wine should load the local DLL from the game's `BINARIES/WIN32` folder before looking elsewhere, the same way Windows does.
 
+The same installer approach should be useful on most Linux distributions when the Windows version of MKAK is run through Proton or Wine. If Wine/Proton does not load the local `xlive.dll` automatically, set a DLL override for `xlive` to `native,builtin`.
+
 ## Current Evidence
 
 Public compatibility data suggests MKAK can run under Proton with local GFWL replacement DLLs, but that does not prove this exact shim has been tested.

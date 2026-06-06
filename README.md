@@ -1,5 +1,20 @@
 # GFWL Fatality
 
+## I Just want to fight now Quick Start!
+
+1. Download the latest release ZIP from the GitHub Releases page.
+2. Extract the ZIP.
+3. Windows: double-click `install-windows.cmd`.
+4. Steam Deck: double-click `install-steamdeck.desktop` in Desktop Mode.
+
+The installers are convenience wrappers. All they really do is copy `xlive.dll` next to the game binary:
+
+```text
+Mortal Kombat Arcade Kollection/BINARIES/WIN32/xlive.dll
+```
+
+Steam Deck setup should also be useful on most Linux distributions running the Windows version of MKAK through Proton or Wine. If Wine/Proton does not pick up the local DLL automatically, set a DLL override for `xlive` to `native,builtin`.
+
 GFWL Fatality is a small `xlive.dll` compatibility shim for **Mortal Kombat Arcade Kollection** on Windows. It replaces the need to install the deprecated Microsoft Games for Windows - LIVE runtime for the local-profile flow required by this game.
 
 The project is intentionally narrow. It is not a general GFWL replacement and it does not implement online multiplayer, marketplace, achievements sync, or Microsoft account services.
