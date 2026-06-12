@@ -21,7 +21,7 @@ One evening I had a hankering for some early Mortal Kombat, only to discover tha
 
 This tiny compatibility shim is the result and the Tornament is saved! I probably would have walked away from the whole mini-quest without AI's help, but together we performed the ancient developer ritual: read logs, stare at ordinals, appease the stack, and performed a Fatality on the old GFWL interface so the fighting can continue.
 
-GFWL Fatality is a small `xlive.dll` compatibility shim for **Mortal Kombat Arcade Kollection** on Windows (+Prodton / Wine on linux). It replaces the need to install the deprecated GFWL runtime which was blocking access to the game's interface. 
+GFWL Fatality is a small `xlive.dll` compatibility shim for **Mortal Kombat Arcade Kollection** on Windows (+Proton or Wine on linux). It replaces the need to install the deprecated GFWL runtime which was blocking access to the game's interface. 
 
 The project is intentionally narrow. It is not a general GFWL replacement and it does not implement online multiplayer, marketplace, achievements sync, or Microsoft account services.
 
