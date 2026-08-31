@@ -47,7 +47,9 @@ Target:
   Mortal Kombat Arcade Kollection
 
 Windows:
+  Steam libraries are detected automatically, including libraries on other drives.
   Right-click install-windows.cmd and choose Run as administrator if the game is under Program Files.
+  If detection fails, run install-mkak.ps1 with -GamePath and the game's full path.
 
 Steam Deck / Linux:
   Copy this folder to the Deck.

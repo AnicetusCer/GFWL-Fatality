@@ -71,15 +71,21 @@ build\Release\xlive.dll
 
 ## Install For Mortal Kombat Arcade Kollection
 
-1. Close the game.
-2. Back up any existing `xlive.dll` in the game folder.
-3. Copy `build\Release\xlive.dll` to:
+The Windows installer automatically checks Steam's configured library folders, including libraries on drives other than `C:`. Close the game, then run `scripts\install-windows.cmd` (or `scripts\install-mkak.ps1` from PowerShell).
+
+The installer backs up any existing local `xlive.dll`, then copies the replacement to:
 
 ```text
-C:\Program Files (x86)\Steam\steamapps\common\Mortal Kombat Arcade Kollection\BINARIES\WIN32\xlive.dll
+Mortal Kombat Arcade Kollection\BINARIES\WIN32\xlive.dll
 ```
 
-4. Start the game normally from Steam.
+If automatic detection fails, pass the game's full directory explicitly:
+
+```powershell
+.\scripts\install-mkak.ps1 -GamePath "D:\SteamLibrary\steamapps\common\Mortal Kombat Arcade Kollection"
+```
+
+Start the game normally from Steam after installation.
 
 If you want to return to the Microsoft GFWL runtime path, remove this local `xlive.dll` from the game folder.
 

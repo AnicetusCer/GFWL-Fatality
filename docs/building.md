@@ -26,13 +26,15 @@ build\Release\xlive.dll
 
 ## Windows Install Script
 
-After building, install into the default Steam MKAK location with:
+After building, install MKAK with:
 
 ```powershell
 .\scripts\install-mkak.ps1
 ```
 
-Use `-GamePath` for a custom Steam library location:
+The script finds Steam through the Windows registry, reads Steam's library list, and locates MKAK using its app manifest. This works with Steam and library folders on drives other than `C:`.
+
+If automatic detection fails, use `-GamePath` with the game's directory:
 
 ```powershell
 .\scripts\install-mkak.ps1 -GamePath "D:\SteamLibrary\steamapps\common\Mortal Kombat Arcade Kollection"
