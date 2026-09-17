@@ -3,11 +3,12 @@
 ## I Just want to fight now Quick Start!
 
 1. Download the latest release ZIP from the GitHub Releases page.
-2. Extract the ZIP.
-3. Windows: double-click `install-windows.cmd`.
-4. Steam Deck: double-click `install-steamdeck.desktop` in Desktop Mode.
+2. Extract the ZIP (the important file is xlive.dll)
+3. Windows Installer: double-click `install-windows.cmd`.
+4. Steam Deck (linux) Installer: double-click `install-steamdeck.desktop` in Desktop Mode.
+5. Play the game.
 
-The installers are convenience wrappers. All they really do is copy `xlive.dll` next to the game binary:
+The installers (step 3 & 4) are convenience wrappers. All they do is copy `xlive.dll` next to the game binary:
 
 ```text
 Mortal Kombat Arcade Kollection/BINARIES/WIN32/xlive.dll
